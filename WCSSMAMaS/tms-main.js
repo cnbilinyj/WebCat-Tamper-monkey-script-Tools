@@ -26,16 +26,14 @@ if((["/", "/index.html"]).indexOf(window.location.pathname) != -1){
 					"title": "切换账号",
 					"content": `<p>选择账号：</p>
 					<select mdui-select>
-						` +
-					(() => {
+					${(() => {
 						let options = "";
 						Object.keys(authInfos).forEach(item => {
-							options += `<option value="${item}">${item}: ${JSON.parse(authInfos[item]).user.username} (${JSON.parse(authInfos[item]).user.userId})</option>`;
+							options += `<option value="${item}"${(localStorage.getItem("authInfo") && JSON.parse(authInfos[item]).user.userId == JSON.parse(localStorage.getItem("authInfo")).user.userId) ? " selected" : ""}>${item}: ${JSON.parse(authInfos[item]).user.username} (${JSON.parse(authInfos[item]).user.userId})</option>`;
 						});
 						options += `<option value="">退出登录</option>`;
 						return options;
-					})()
-					+ `
+					})()}
 					</select><br /><br /><br /><br /><br />`,
 					"destroyOnClosed": false,
 					"stackedButtons": true,
